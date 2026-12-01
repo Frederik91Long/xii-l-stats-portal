@@ -5,7 +5,7 @@ import { getAdminAuth } from '@/lib/admin/auth';
 
 import AdminShell from '../AdminShell';
 import LogoutButton from '../LogoutButton';
-import AdminAuditLogOverview from '../AdminAuditLogOverview';
+import AdminAuditLogManager from '../AdminAuditLogManager';
 
 export const dynamic = 'force-dynamic';
 
@@ -116,7 +116,7 @@ export default async function AdminAuditLogPage() {
       title="Audit Log"
       description="Monitor and review administrative changes across the XII-L."
     >
-      <AdminAuditLogOverview />
+      <AdminAuditLogManager />
     </AdminShell>
   );
 }
