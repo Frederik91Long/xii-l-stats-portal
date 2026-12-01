@@ -1,3 +1,5 @@
+import type { AdminRole } from '@/lib/admin/auth';
+
 export type AdminNavigationIcon =
   | 'dashboard'
   | 'trophy'
@@ -20,7 +22,7 @@ export const ADMIN_NAVIGATION: AdminNavigationItem[] = [
     id: 'dashboard',
     label: 'Dashboard',
     href: '/admin',
-    description: 'Overview of the XII-L Admin Center.',
+    description: 'Admin Center overview and system status.',
     icon: 'dashboard',
     enabled: true,
     superAdminOnly: false
@@ -29,7 +31,7 @@ export const ADMIN_NAVIGATION: AdminNavigationItem[] = [
     id: 'season-awards',
     label: 'Season Awards',
     href: '/admin/awards',
-    description: 'Manage official XII-L season awards.',
+    description: 'Manage official XII-L Season Awards.',
     icon: 'trophy',
     enabled: false,
     superAdminOnly: false
@@ -38,7 +40,7 @@ export const ADMIN_NAVIGATION: AdminNavigationItem[] = [
     id: 'hall-of-fame',
     label: 'Hall of Fame',
     href: '/admin/hall-of-fame',
-    description: 'Manage inductees and career achievements.',
+    description: 'Manage XII-L Hall of Fame inductees.',
     icon: 'landmark',
     enabled: false,
     superAdminOnly: false
@@ -47,16 +49,16 @@ export const ADMIN_NAVIGATION: AdminNavigationItem[] = [
     id: 'audit-log',
     label: 'Audit Log',
     href: '/admin/audit-log',
-    description: 'Review administrative activity and changes.',
+    description: 'Review administrative changes and audit history.',
     icon: 'clipboard',
-    enabled: false,
+    enabled: true,
     superAdminOnly: false
   },
   {
     id: 'league-management',
     label: 'League Management',
     href: '/admin/league',
-    description: 'Manage league settings and administration.',
+    description: 'Manage league configuration and administrative settings.',
     icon: 'settings',
     enabled: false,
     superAdminOnly: true
@@ -64,11 +66,14 @@ export const ADMIN_NAVIGATION: AdminNavigationItem[] = [
 ];
 
 export function getAdminNavigation(
-  role: 'admin' | 'super_admin'
+  role: AdminRole
 ): AdminNavigationItem[] {
   return ADMIN_NAVIGATION.filter(item => {
-    if (item.superAdminOnly) {
-      return role === 'super_admin';
+    if (
+      item.superAdminOnly &&
+      role !== 'super_admin'
+    ) {
+      return false;
     }
 
     return true;
