@@ -43,10 +43,7 @@ type Props = {
 
 const GOLD = '#d4af37';
 
-const ACTION_LABELS: Record<
-  AuditAction,
-  string
-> = {
+const ACTION_LABELS: Record<AuditAction, string> = {
   created: 'Created',
   updated: 'Updated',
   published: 'Published',
@@ -54,10 +51,7 @@ const ACTION_LABELS: Record<
   deleted: 'Deleted'
 };
 
-const ACTION_COLORS: Record<
-  AuditAction,
-  string
-> = {
+const ACTION_COLORS: Record<AuditAction, string> = {
   created: GOLD,
   updated: '#93c5fd',
   published: '#86efac',
@@ -119,9 +113,7 @@ function formatDate(value: string) {
   ).format(date);
 }
 
-function getActionIcon(
-  action: AuditAction
-) {
+function getActionIcon(action: AuditAction) {
   switch (action) {
     case 'created':
       return PlusCircle;
@@ -179,8 +171,7 @@ export default function AdminAuditLogOverview({
   // Load global audit statistics.
 
   useEffect(() => {
-    const controller =
-      new AbortController();
+    const controller = new AbortController();
 
     let active = true;
 
@@ -246,8 +237,7 @@ export default function AdminAuditLogOverview({
   // Load filtered audit records.
 
   useEffect(() => {
-    const controller =
-      new AbortController();
+    const controller = new AbortController();
 
     let active = true;
 
@@ -257,13 +247,12 @@ export default function AdminAuditLogOverview({
       setResult(null);
 
       try {
-        const params =
-          new URLSearchParams({
-            action,
-            table,
-            page: String(page),
-            pageSize: String(pageSize)
-          });
+        const params = new URLSearchParams({
+          action,
+          table,
+          page: String(page),
+          pageSize: String(pageSize)
+        });
 
         const response = await fetch(
           `/api/admin/audit?${params.toString()}`,
@@ -338,9 +327,7 @@ export default function AdminAuditLogOverview({
   ]);
 
   function refresh() {
-    setRefreshKey(
-      previous => previous + 1
-    );
+    setRefreshKey(previous => previous + 1);
   }
 
   function clearFilters() {
@@ -400,12 +387,10 @@ export default function AdminAuditLogOverview({
     }
   ];
 
-  const pagination =
-    result?.pagination;
+  const pagination = result?.pagination;
 
   const firstRecord =
-    pagination &&
-    pagination.totalEntries > 0
+    pagination && pagination.totalEntries > 0
       ? (pagination.page - 1) *
         pagination.pageSize + 1
       : 0;
@@ -485,9 +470,7 @@ export default function AdminAuditLogOverview({
                   : 1
             }}
             onClick={refresh}
-            disabled={
-              loading || summaryLoading
-            }
+            disabled={loading || summaryLoading}
           >
             <RefreshCw size={16} />
             Refresh
@@ -540,8 +523,7 @@ export default function AdminAuditLogOverview({
                 <div
                   style={{
                     display: 'flex',
-                    justifyContent:
-                      'space-between',
+                    justifyContent: 'space-between',
                     alignItems: 'center',
                     gap: '8px',
                     color: '#9ca3af',
@@ -622,11 +604,7 @@ export default function AdminAuditLogOverview({
               style={selectStyle}
               value={action}
               onChange={event => {
-                setAction(
-                  event.target.value
-                    as AuditActionFilter
-                );
-
+                setAction(event.target.value as AuditActionFilter);
                 setPage(1);
               }}
             >
@@ -671,11 +649,7 @@ export default function AdminAuditLogOverview({
               style={selectStyle}
               value={table}
               onChange={event => {
-                setTable(
-                  event.target.value
-                    as AuditTableFilter
-                );
-
+                setTable(event.target.value as AuditTableFilter);
                 setPage(1);
               }}
             >
@@ -843,8 +817,9 @@ export default function AdminAuditLogOverview({
               }}
             >
               {result.entries.map(entry => {
-                const Icon =
-                  getActionIcon(entry.action);
+                const Icon = getActionIcon(
+                  entry.action
+                );
 
                 const color =
                   ACTION_COLORS[entry.action];
@@ -973,8 +948,7 @@ export default function AdminAuditLogOverview({
           pagination && (
             <div
               style={{
-                borderTop:
-                  '1px solid #374151',
+                borderTop: '1px solid #374151',
                 marginTop: '24px',
                 paddingTop: '18px',
                 display: 'flex',
